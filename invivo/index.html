@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>In Vivo: Living Anatomy</title>
+  <meta name="description" content="A documentary series about you. See how your living body works, shown on your own body as you move. Coming soon to Meta Quest.">
+  <link rel="canonical" href="https://mixr.space/invivo/">
+  <meta name="theme-color" content="#08111f">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mixr.space/invivo/">
+  <meta property="og:title" content="In Vivo: Living Anatomy">
+  <meta property="og:description" content="A documentary series about you. See how your living body works, shown on your own body as you move.">
+  <meta property="og:image" content="https://mixr.space/invivo/media/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="In Vivo: Living Anatomy. The bones, arteries, veins and nerves of an arm and hand.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="In Vivo: Living Anatomy">
+  <meta name="twitter:description" content="A documentary series about you. See how your living body works, shown on your own body as you move.">
+  <meta name="twitter:image" content="https://mixr.space/invivo/media/preview.jpg">
+
+  <link rel="preload" href="fonts/EBGaramond.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "EB Garamond"; src: url("fonts/EBGaramond.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: "EB Garamond"; src: url("fonts/EBGaramond-Italic.woff2") format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; }
+
+    :root {
+      color-scheme: dark;
+      --ground: #08111f;
+      --title: #f7f3ec;
+      --text: #d9dde3;
+      --quiet: #9aa3b0;
+      --accent: #ff5247;
+      --line: rgba(247, 243, 236, 0.12);
+      --serif: "EB Garamond", Garamond, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--ground); }
+    body {
+      margin: 0; color: var(--text); font-family: var(--serif); font-size: 20px; line-height: 1.55;
+      background: radial-gradient(120% 60% at 50% 0%, #0b1730 0%, var(--ground) 70%) no-repeat, var(--ground);
+      -webkit-font-smoothing: antialiased;
+    }
+    img, video { display: block; max-width: 100%; }
+    a { color: var(--title); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)); }
+
+    /* Hero: the store art, its ground running into the page's */
+    .hero img {
+      width: 100%; height: auto;
+      -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+              mask-image: linear-gradient(to bottom, #000 78%, transparent);
+    }
+    .hero-lede { text-align: center; margin-top: -1.5rem; position: relative; }
+    .kicker {
+      font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+      font-size: 0.8rem; color: var(--quiet); margin: 0 0 0.9rem;
+    }
+    .kicker::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px 2px rgba(255, 82, 71, 0.55); margin-right: 0.7em; vertical-align: 0.12em; }
+    .lede { font-size: clamp(1.9rem, 4.6vw, 3.1rem); line-height: 1.12; color: var(--title); font-weight: 400; margin: 0 0 0.9rem; }
+    .sub { font-size: clamp(1.1rem, 2.2vw, 1.35rem); max-width: 34rem; margin: 0 auto 2rem; }
+    .actions { display: flex; gap: 0.75rem 1rem; justify-content: center; flex-wrap: wrap; }
+    .button {
+      font-family: var(--sans); font-size: 15px; font-weight: 500; letter-spacing: 0.01em; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.55em; padding: 0.8em 1.35em; border-radius: 999px;
+      border: 1px solid rgba(247, 243, 236, 0.28); color: var(--title); background: rgba(247, 243, 236, 0.04);
+      transition: border-color .2s, background .2s;
+    }
+    .button:hover { border-color: var(--title); background: rgba(247, 243, 236, 0.09); }
+    .button.primary { background: var(--title); color: #0b1424; border-color: var(--title); }
+    .button.primary:hover { background: #fff; }
+    .button svg { width: 0.9em; height: 0.9em; }
+
+    section { padding-block: clamp(4rem, 9vw, 7rem) 0; }
+    .rule { width: 44px; height: 2px; background: var(--accent); border: 0; margin: 0 0 1.4rem; }
+    h2 { font-weight: 400; color: var(--title); font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.15; margin: 0 0 1rem; }
+    p { margin: 0 0 1rem; }
+
+    .pair { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+    .pair.flip { grid-template-columns: 1.35fr 1fr; }
+    .pair.flip .copy { order: 2; }
+    .pair .copy p { font-size: 1.2rem; max-width: 26rem; }
+    .loop { width: 100%; aspect-ratio: 1920 / 810; object-fit: cover; border-radius: 10px; background: #000; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8); }
+    .loop-still { display: none; }
+
+    .film { border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9); border: 1px solid var(--line); }
+    .film video { width: 100%; aspect-ratio: 16 / 9; }
+    .center { text-align: center; }
+    .center .rule { margin-inline: auto; }
+
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .gallery img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #0d1626; }
+
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+    .facts div { background: var(--ground); padding: 1.8rem 1.2rem; text-align: center; }
+    .facts strong { display: block; color: var(--title); font-weight: 400; font-size: 1.35rem; margin-bottom: 0.25rem; }
+    .facts span { color: var(--quiet); font-size: 1.02rem; }
+
+    .closing { padding-bottom: clamp(4rem, 9vw, 7rem); }
+    .closing .lede { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+    .closing .sub { margin-bottom: 0; color: var(--quiet); }
+
+    footer { border-top: 1px solid var(--line); padding-block: 2rem calc(2rem + env(safe-area-inset-bottom)); font-family: var(--sans); font-size: 14px; color: var(--quiet); line-height: 1.7; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; }
+    footer a { color: var(--text); }
+    footer nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+    footer .credit { flex-basis: 100%; font-size: 13px; color: #7d8695; }
+
+    @media (max-width: 760px) {
+      body { font-size: 18px; }
+      .hero-lede { margin-top: -0.5rem; }
+      .pair, .pair.flip { grid-template-columns: 1fr; }
+      .pair.flip .copy { order: 0; }
+      .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .facts { grid-template-columns: 1fr; }
+      .facts div { padding: 1.3rem 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      video.loop { display: none; }
+      .loop-still { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1 class="sr-only">In Vivo: Living Anatomy</h1>
+    <picture>
+      <source media="(min-width: 1100px)" srcset="media/hero-wide.webp" width="2400" height="720">
+      <img src="media/hero.webp" width="1600" height="900" alt="In Vivo, Living Anatomy: the bones, arteries, veins and nerves of an arm and hand.">
+    </picture>
+  </header>
+
+  <main>
+    <div class="wrap hero-lede">
+      <p class="kicker">Coming soon to Meta Quest</p>
+      <p class="lede">A documentary series <em style="white-space:nowrap">about you.</em></p>
+      <p class="sub">See how your living body works, shown on your own body as you move.</p>
+      <div class="actions">
+        <!-- When the Store page is live, add first: <a class="button primary" href="STORE_URL">Wishlist on the Meta Horizon Store</a> (and make the trailer button plain) -->
+        <a class="button primary" href="#trailer">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.5 6z" fill="currentColor"/></svg>
+          Watch the trailer
+        </a>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap pair">
+        <div class="copy">
+          <hr class="rule">
+          <h2>Look inside.</h2>
+          <p>You live in your body every day and have never seen it work. In Vivo lets you look inside: the living anatomy beneath your skin, shown on your own body, moving as you move.</p>
+        </div>
+        <div>
+          <video class="loop" src="media/inside-the-hands.mp4" poster="media/inside-the-hands.webp" autoplay muted loop playsinline aria-label="The muscles of both forearms pull as the hands close and open."></video>
+          <img class="loop loop-still" src="media/inside-the-hands.webp" alt="The muscles of both forearms drawn over the arms.">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap pair flip">
+        <div class="copy">
+          <hr class="rule">
+          <h2>With you as the subject.</h2>
+          <p>Each episode explores another part of how you work, told like a documentary, with you as the subject.</p>
+        </div>
+        <div>
+          <video class="loop" src="media/heart-and-breath.mp4" poster="media/heart-and-breath.webp" autoplay muted loop playsinline aria-label="The lungs and diaphragm breathing before the hands."></video>
+          <img class="loop loop-still" src="media/heart-and-breath.webp" alt="The lungs and diaphragm before the hands.">
+        </div>
+      </div>
+    </section>
+
+    <section id="trailer">
+      <div class="wrap">
+        <div class="center">
+          <hr class="rule">
+          <h2>The trailer</h2>
+        </div>
+        <div class="film">
+          <video src="media/trailer.mp4" poster="media/trailer-poster.webp" controls preload="none" playsinline aria-label="In Vivo: Living Anatomy, the trailer"></video>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="gallery">
+          <img src="media/lines-of-pull.webp" width="1600" height="900" loading="lazy" alt="Both forearms with their muscles drawn over the arms.">
+          <img src="media/heart-and-arteries.webp" width="1600" height="900" loading="lazy" alt="A heart between the hands, the arteries running out along both arms.">
+          <img src="media/lungs-and-diaphragm.webp" width="1600" height="900" loading="lazy" alt="The lungs and diaphragm between the hands, veins and arteries in both arms.">
+          <img src="media/brain-and-nerves.webp" width="1600" height="900" loading="lazy" alt="A glass brain between the hands, the nerves of both arms in gold.">
+          <img src="media/the-skin.webp" width="1600" height="900" loading="lazy" alt="A magnified view of the skin's layers beside the hand.">
+          <img src="media/explore.webp" width="1600" height="900" loading="lazy" alt="The lungs held open before the hands, with a panel of views below.">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="facts">
+          <div><strong>Your own body</strong><span>Mixed reality, in your own room</span></div>
+          <div><strong>No controllers</strong><span>Your hands are all it needs</span></div>
+          <div><strong>Meta Quest 3 and 3S</strong><span>Coming soon to the Meta Horizon Store</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap center">
+        <p class="lede">In Vivo: <em>Living Anatomy</em></p>
+        <p class="sub">Coming soon to Meta Quest.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Mixr Design Pty Ltd &middot; Adelaide, South Australia &middot; <a href="mailto:contact@mixr.space">contact@mixr.space</a></span>
+      <nav>
+        <a href="/anatomy/privacy/">Privacy Policy</a>
+        <a href="/anatomy/credits/">Credits</a>
+        <a href="/">mixr.space</a>
+      </nav>
+      <span class="credit">The anatomical model is adapted from Z-Anatomy and BodyParts3D, licensed under CC BY-SA. See <a href="/anatomy/credits/">credits</a>.</span>
+    </div>
+  </footer>
+</body>
+</html>
